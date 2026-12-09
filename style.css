@@ -426,6 +426,78 @@ a.tag, .cm-hashtag {
    title (the file name shown above the note) to avoid a duplicated title. */
 .inline-title { display: none; }
 
+
+/* ===== Informe psiquiátrico (expediente clínico de los años 20) ===== */
+:is(.markdown-source-view,.markdown-preview-view).cth-ficha {
+  background: radial-gradient(ellipse at 50% 0%, #2b2a24 0%, #0f0f0c 75%);
+}
+.cth-ficha .ficha {
+  position: relative; max-width: 900px; margin: 1.4em auto; padding: 30px 38px 34px;
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(255,255,255,.45), transparent 50%),
+    radial-gradient(ellipse at 90% 95%, rgba(130,110,60,.28), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px),
+    #e9e2c8;
+  color: #1a1812; border: 1px solid #9a8f6a;
+  box-shadow: 0 2px 0 #cfc6a4, 0 16px 50px rgba(0,0,0,.75);
+  font-family: "Special Elite","Courier Prime","American Typewriter","Lucida Console","Courier New",monospace; font-size: .98em; line-height: 1.4;
+  font-weight: 600; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.cth-ficha .ficha * { box-sizing: border-box; }
+.cth-ficha .fi-clip { position: absolute; top: -14px; left: 54px; width: 22px; height: 64px; border: 3px solid #8d8f93; border-radius: 12px; border-bottom-color: transparent; transform: rotate(-4deg); filter: drop-shadow(1px 2px 1px rgba(0,0,0,.4)); }
+.cth-ficha .fi-clip::after { content: ""; position: absolute; left: 4px; top: 10px; width: 8px; height: 42px; border: 3px solid #8d8f93; border-radius: 8px; border-top-color: transparent; }
+.cth-ficha .fi-cab { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; border-bottom: 3px double #4a4636; padding-bottom: 12px; margin-bottom: 14px; }
+.cth-ficha .fi-inst { font-family: "Cinzel", Georgia, serif; font-size: 1.35em; letter-spacing: .14em; font-weight: 700; color: #2d2a1e; }
+.cth-ficha .fi-inst small { display: block; font-family: inherit; font-weight: 400; font-size: .55em; letter-spacing: .3em; color: #6b6548; margin-top: 2px; }
+.cth-ficha .fi-doc { margin-top: 12px; font-size: 1.15em; letter-spacing: .25em; text-transform: uppercase; border: 2px solid #2d2a1e; display: inline-block; padding: 2px 12px; }
+.cth-ficha .fi-exp { margin-top: 10px; font-size: .85em; color: #4a4636; }
+.cth-ficha .fi-foto { width: 150px; height: 190px; background: #d9d1b4; border: 7px solid #f4f1e6; box-shadow: 0 3px 8px rgba(0,0,0,.45); transform: rotate(2deg); position: relative; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .72em; letter-spacing: .15em; color: #7b7458; text-transform: uppercase; overflow: hidden; }
+.cth-ficha .fi-foto::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 20px; margin-left: -32px; background: rgba(214,200,150,.7); transform: rotate(-3deg); z-index: 2; }
+.cth-ficha .fi-foto img, .cth-ficha .fi-foto .internal-embed { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(.35) contrast(1.05); display: block; }
+.cth-ficha .fi-foto p { margin: 0; width: 100%; height: 100%; }
+.cth-ficha .fi-sello { position: absolute; top: 70px; right: 190px; transform: rotate(-12deg); border: 3px double #a22a22; color: #a22a22; padding: 4px 14px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .25em; font-size: 1.05em; opacity: .9; text-align: center; }
+.cth-ficha .fi-sello small { display: block; letter-spacing: .15em; font-size: .6em; font-weight: 400; }
+.cth-ficha .fi-id { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; margin-bottom: 8px; }
+.cth-ficha .fi-campo { border-bottom: 1px solid #4a4636; padding-bottom: 2px; display: flex; flex-direction: column; }
+.cth-ficha .fi-campo label, .cth-ficha .fi-estados label { font-size: .66em; text-transform: uppercase; letter-spacing: .14em; color: #6b6548; }
+.cth-ficha .fi-campo span { font-size: 1.05em; min-height: 1.3em; }
+.cth-ficha .fi-sec { margin: 18px 0 8px; padding: 2px 0; border-bottom: 2px solid #2d2a1e; border-top: 1px solid #2d2a1e; font-family: "Cinzel", Georgia, serif; letter-spacing: .22em; text-transform: uppercase; font-size: .8em; font-weight: 700; color: #2d2a1e; }
+.cth-ficha .fi-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; }
+.cth-ficha .fi-cols2 { grid-template-columns: repeat(2, 1fr); }
+.cth-ficha .fi-col h4 { margin: 4px 0 4px; font-size: .74em; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid #4a4636; color: #4a4636; }
+.cth-ficha .fi-col h4:empty { display: none; }
+.cth-ficha .fi-col ul { margin: 2px 0 0 1.1em; padding: 0; }
+.cth-ficha .fi-col p { margin: 2px 0 6px; }
+.cth-ficha .fi-hab { display: grid; grid-template-columns: 1fr auto 2.6em; align-items: center; gap: 6px; border-bottom: 1px dotted #9a8f6a; padding: 3px 0; min-height: 1.9em; }
+.cth-ficha .fi-n b { color: #a22a22; }
+.cth-ficha .fi-p { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; max-width: 9em; }
+.cth-ficha .fi-p i { width: .78em; height: .78em; border: 1.5px solid #2d2a1e; display: inline-block; }
+.cth-ficha .fi-p i.on { background: #2d2a1e; }
+.cth-ficha .fi-v { font-size: .78em; color: #6b6548; text-align: right; }
+.cth-ficha .fi-nota { font-size: .72em; color: #6b6548; margin-top: 4px; }
+.cth-ficha .fi-tracks { display: grid; gap: 6px; margin-top: 12px; }
+.cth-ficha .fi-track { display: grid; grid-template-columns: 8em 1fr; align-items: center; }
+.cth-ficha .fi-track h4 { margin: 0; font-size: .78em; letter-spacing: .15em; text-transform: uppercase; color: #4a4636; }
+.cth-ficha .fi-boxes { display: flex; gap: 3px; }
+.cth-ficha .fi-boxes span { flex: 1; text-align: center; border: 1.5px solid #2d2a1e; font-size: .75em; padding: 1px 0; }
+.cth-ficha .fi-boxes span.x { border-color: #bdb48f; color: #bdb48f; background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(120,100,60,.2) 3px 4px); }
+.cth-ficha .fi-boxes span.cur { background: #2d2a1e; color: #e9e2c8; }
+.cth-ficha .fi-estados { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 10px; font-size: .9em; }
+.cth-ficha .fi-lineas p { margin: 0; border-bottom: 1px solid #9a8f6a; min-height: 1.7em; }
+/* anotaciones a mano del médico */
+.cth-ficha .fi-mano, .cth-ficha .fi-firma span { font-family: "Segoe Script","Brush Script MT","Bradley Hand",cursive; color: #15305c; font-weight: 400; display: block; }
+.cth-ficha .fi-obs { border: 1px solid #4a4636; padding: 8px 12px; min-height: 5.5em; background: repeating-linear-gradient(transparent 0 1.6em, rgba(60,80,120,.25) 1.6em calc(1.6em + 1px)); line-height: 1.6em; }
+.cth-ficha .fi-firma { display: flex; justify-content: space-between; align-items: end; margin-top: 22px; gap: 24px; }
+.cth-ficha .fi-firma div { flex: 1; border-top: 1px solid #2d2a1e; padding-top: 3px; font-size: .72em; letter-spacing: .12em; text-transform: uppercase; color: #4a4636; }
+.cth-ficha .fi-firma span { font-size: 1.5em; text-transform: none; letter-spacing: 0; margin-bottom: -2px; }
+.cth-ficha :is(h2,h3) { font-family: "Cinzel", Georgia, serif; }
+@media (max-width: 760px) {
+  .cth-ficha .fi-cols, .cth-ficha .fi-cols2, .cth-ficha .fi-id { grid-template-columns: 1fr; }
+  .cth-ficha .fi-cab { grid-template-columns: 1fr; }
+  .cth-ficha .ficha { padding: 18px; }
+  .cth-ficha .fi-sello { right: 20px; top: 20px; }
+}
+
 /* ==========================================================
    CTHULHU — FONDOS POR CARPETA
    Cada nota toma su fondo de la clase `cssclasses` del frontmatter
