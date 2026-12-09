@@ -498,6 +498,248 @@ a.tag, .cm-hashtag {
   .cth-ficha .fi-sello { right: 20px; top: 20px; }
 }
 
+/* --- Arreglos de legibilidad y movil de la ficha --- */
+/* la sombra negra global de lectura (Legibilidad sobre las obras) emborronaba el texto oscuro sobre papel */
+.cth-ficha .ficha, .cth-ficha .ficha * { text-shadow: none !important; }
+.cth-ficha .markdown-preview-sizer { max-width: 100%; overflow-x: hidden; }
+.cth-ficha h1 { overflow-wrap: anywhere; }
+.cth-ficha .fi-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cth-ficha .fi-cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cth-ficha .fi-id { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cth-ficha .fi-cab { grid-template-columns: minmax(0, 1fr) auto; }
+.cth-ficha .fi-col, .cth-ficha .fi-campo, .cth-ficha .fi-hab > * { min-width: 0; }
+.cth-ficha .fi-n { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .cth-ficha .fi-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cth-ficha .fi-sello { position: static; display: inline-block; margin: 0 0 8px; transform: rotate(-4deg); }
+}
+@media (max-width: 760px) {
+  .cth-ficha .fi-cols, .cth-ficha .fi-cols2, .cth-ficha .fi-id { grid-template-columns: minmax(0, 1fr); }
+  .cth-ficha .fi-cab { grid-template-columns: minmax(0, 1fr); }
+  .cth-ficha .ficha { padding: 16px 14px 20px; margin: .6em 0; font-size: .92em; }
+  .cth-ficha .fi-foto { margin: 0 auto; }
+  .cth-ficha .fi-track { grid-template-columns: 1fr; gap: 2px; }
+  .cth-ficha .fi-boxes span { font-size: .62em; }
+  .cth-ficha .fi-doc { letter-spacing: .12em; }
+  .cth-ficha .fi-sec { letter-spacing: .1em; }
+  .cth-ficha .fi-hab { grid-template-columns: minmax(0, 1fr) auto 2.4em; }
+}
+
+/* ===== Informe de investigacion (expediente de los años 20, sobre un escritorio) ===== */
+:is(.markdown-source-view,.markdown-preview-view).cth-informe {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,214,150,.10), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,.7) 100%),
+    repeating-linear-gradient(92deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(255,200,130,.05) 0 1px, transparent 1px 13px),
+    #3a2514;
+}
+.cth-informe.markdown-preview-view .markdown-preview-sizer {
+  position: relative; max-width: 800px; margin: 1.4em auto; padding: 86px 50px 46px;
+  color: #1a1812; border: 1px solid #8f8460; border-radius: 0;
+  background:
+    radial-gradient(circle at 87% 24%, transparent 0 34px, rgba(110,70,30,.20) 36px 40px, rgba(110,70,30,.06) 41px 47px, transparent 48px),
+    linear-gradient(180deg, transparent 49.6%, rgba(0,0,0,.10) 50%, rgba(255,255,255,.28) 50.35%, transparent 50.7%),
+    radial-gradient(ellipse at 18% 4%, rgba(255,255,255,.42), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.02) 0 1px, transparent 1px 3px),
+    #e6dcba;
+  box-shadow: inset 0 0 70px rgba(130,95,40,.38), 0 3px 0 #cdbf92, 0 22px 55px rgba(0,0,0,.8);
+  font-family: "Special Elite","Courier Prime","American Typewriter","Lucida Console","Courier New",monospace; font-weight: 600; line-height: 1.5;
+}
+/* membrete */
+.cth-informe.markdown-preview-view .markdown-preview-sizer::before {
+  content: "UNIVERSIDAD DE MISKATONIC\A Departamento de Investigaciones Especiales · Arkham, Massachusetts"; white-space: pre;
+  position: absolute; top: 20px; left: 50px; right: 50px; text-align: center;
+  font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .22em; font-size: .86em; line-height: 1.5; color: #2d2a1e;
+  border-bottom: 3px double #4a4636; padding-bottom: 8px;
+}
+.cth-informe.markdown-preview-view .markdown-preview-sizer::after {
+  content: "CONFIDENCIAL"; position: absolute; top: 108px; right: 34px; transform: rotate(-9deg);
+  border: 3px double #a22a22; color: #a22a22; padding: 2px 12px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .22em; opacity: .88;
+}
+.cth-informe, .cth-informe * { text-shadow: none !important; }
+.cth-informe.markdown-preview-view h1 {
+  color: #1a1812; animation: none; text-align: left; text-transform: uppercase; font-family: "Cinzel", Georgia, serif; letter-spacing: .1em;
+  font-size: 1.7em; border-bottom: 2px solid #2d2a1e; margin: .2em 0 .5em; padding-bottom: 4px;
+}
+.cth-informe.markdown-preview-view h1::before { content: "ASUNTO:  "; display: inline; font-size: .45em; letter-spacing: .2em; color: #6b6548; vertical-align: middle; }
+.cth-informe.markdown-preview-view h1::after { content: none; display: none; }
+.cth-informe.markdown-preview-view h2 {
+  color: #1a1812; font-family: "Cinzel", Georgia, serif; letter-spacing: .16em; text-transform: uppercase; font-size: .95em;
+  border: 0; border-top: 1px solid #2d2a1e; border-bottom: 2px solid #2d2a1e; padding: 2px 0; margin-top: 1.7em; counter-increment: informe;
+}
+.cth-informe.markdown-preview-view .markdown-preview-sizer { counter-reset: informe; }
+.cth-informe.markdown-preview-view h2::before { content: counter(informe, upper-roman) ".  "; color: #6b6548; }
+.cth-informe.markdown-preview-view h3 { color: #4a4636; font-size: .9em; letter-spacing: .12em; text-transform: uppercase; }
+/* primera cita = nota manuscrita del investigador, en tinta azul */
+.cth-informe.markdown-preview-view blockquote { border: 0; border-left: 3px solid #a22a22; background: none; color: #15305c; padding: 2px 14px; font-family: "Segoe Script","Brush Script MT","Bradley Hand",cursive; font-weight: 400; font-size: 1.05em; }
+.cth-informe.markdown-preview-view blockquote em { font-style: normal; }
+.cth-informe.markdown-preview-view table { width: 100%; border-collapse: collapse; margin: .6em 0; }
+.cth-informe.markdown-preview-view th { background: #2d2a1e; color: #e6dcba; font-family: "Cinzel", Georgia, serif; letter-spacing: .1em; font-size: .78em; text-transform: uppercase; border: 1px solid #2d2a1e; }
+.cth-informe.markdown-preview-view td { border: 1px solid #8f8460; color: #1a1812; }
+.cth-informe.markdown-preview-view td:first-child { font-size: .8em; text-transform: uppercase; letter-spacing: .08em; color: #4a4636; background: rgba(120,100,50,.10); }
+.cth-informe.markdown-preview-view a { color: #15305c; }
+.cth-informe.markdown-preview-view strong { color: #1a1812; }
+.cth-informe.markdown-preview-view hr { border-color: #8f8460; }
+.cth-informe.markdown-preview-view li::marker { color: #4a4636; }
+.cth-informe.markdown-preview-view .task-list-item-checkbox { filter: sepia(1) contrast(.8); }
+/* fotografias adjuntas: ![[foto.jpg]] */
+.cth-informe.markdown-preview-view .internal-embed.image-embed { display: inline-block; background: #f4f1e6; padding: 8px 8px 22px; box-shadow: 0 3px 8px rgba(0,0,0,.5); transform: rotate(-1.5deg); margin: 8px 14px; max-width: 280px; }
+.cth-informe.markdown-preview-view .internal-embed.image-embed img { filter: grayscale(1) sepia(.4) contrast(1.05); display: block; }
+.cth-informe.markdown-preview-view h2[data-heading^="Verdad oculta" i] { color: #a22a22; border-color: #a22a22; }
+@media (max-width: 760px) {
+  .cth-informe.markdown-preview-view .markdown-preview-sizer { padding: 92px 16px 26px; margin: .6em 0; }
+  .cth-informe.markdown-preview-view .markdown-preview-sizer::before { left: 14px; right: 14px; font-size: .62em; }
+  .cth-informe.markdown-preview-view .markdown-preview-sizer::after { top: 96px; right: 8px; font-size: .62em; }
+  .cth-informe.markdown-preview-view h1 { font-size: 1.3em; }
+}
+.cth-informe.markdown-preview-view h1::before { position: static; transform: none; width: auto; height: auto; background: none; filter: none; margin: 0; }
+.cth-informe.markdown-preview-view h2::after, .cth-informe.markdown-preview-view h3::after { content: none; display: none; }
+
+/* --- Informe de lugar con aspecto de hoja (reutiliza .ficha) --- */
+.cth-ficha .fi-fila { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,2fr); gap: 8px; border-bottom: 1px dotted #9a8f6a; padding: 4px 0; min-height: 1.9em; }
+.cth-ficha .fi-fila span:first-child { font-size: .8em; text-transform: uppercase; letter-spacing: .08em; color: #4a4636; }
+.cth-ficha .fi-fila.fi-cabfila { background: #2d2a1e; border: 0; padding: 3px 6px; }
+.cth-ficha .fi-fila.fi-cabfila span { color: #e9e2c8; font-family: "Cinzel", Georgia, serif; font-size: .74em; letter-spacing: .12em; text-transform: uppercase; }
+.cth-ficha .fi-fila.fi-cabfila.fi-c3 { grid-template-columns: minmax(0,3fr) minmax(0,1fr) minmax(0,1fr); }
+.cth-ficha .fi-fila.fi-c3 { grid-template-columns: minmax(0,3fr) minmax(0,1fr) minmax(0,1fr); }
+.cth-ficha .fi-fila.fi-c3 span:first-child { font-size: 1em; text-transform: none; letter-spacing: 0; color: inherit; }
+.cth-ficha .fi-fila.fi-c3 span:not(:first-child) { text-align: center; }
+.cth-ficha .fi-casilla { display: grid; grid-template-columns: 1.6em minmax(0,1fr); gap: 6px; border-bottom: 1px dotted #9a8f6a; padding: 3px 0; min-height: 1.9em; }
+.cth-ficha .fi-casilla i { width: 1em; height: 1em; border: 1.5px solid #2d2a1e; margin-top: .2em; display: inline-block; position: relative; }
+.cth-ficha .fi-casilla i.on::after { content: "X"; position: absolute; inset: -.3em 0 0 .08em; font-style: normal; font-weight: 700; color: #15305c; font-family: "Segoe Script","Brush Script MT",cursive; }
+@media (max-width: 760px) {
+  .cth-ficha .fi-fila { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .cth-ficha .fi-fila.fi-cabfila { display: none; }
+  .cth-ficha .fi-fila.fi-c3 { grid-template-columns: minmax(0,3fr) minmax(0,1fr) minmax(0,1fr); }
+  .cth-ficha .fi-fila.fi-c3.fi-cabfila { display: grid; }
+}
+.cth-ficha .fi-fila.fi-cabfila.fi-c3 span:first-child { color: #e9e2c8; font-size: .74em; letter-spacing: .12em; text-transform: uppercase; }
+
+
+/* ===== Tablon de pistas (documento clavado en un corcho, estilo expediente policial) ===== */
+:is(.markdown-source-view,.markdown-preview-view).cth-pistas {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,225,170,.14), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.65) 100%),
+    radial-gradient(circle at 12% 18%, rgba(60,30,10,.35) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 63% 71%, rgba(255,220,160,.22) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 38% 44%, rgba(40,20,5,.30) 0 1px, transparent 2px),
+    #8a5b33;
+  background-size: auto, auto, 23px 29px, 31px 19px, 17px 21px, auto;
+}
+.cth-pistas, .cth-pistas * { text-shadow: none !important; }
+.cth-pistas .markdown-preview-sizer { max-width: 940px; }
+.cth-pistas .pz { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 26px; padding: 14px 6px 24px; font-family: "Special Elite","Courier Prime","American Typewriter","Lucida Console","Courier New",monospace; font-weight: 600; font-size: .95em; line-height: 1.45; color: #1a1812; }
+.cth-pistas .pz * { box-sizing: border-box; }
+.cth-pistas .pz-hilo { position: absolute; z-index: 0; left: 30%; top: 70px; width: 52%; height: 0; border-top: 2px solid #a01d1d; transform: rotate(8deg); transform-origin: left; filter: drop-shadow(0 2px 1px rgba(0,0,0,.45)); }
+.cth-pistas .pz-col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.cth-pistas .pz-chinc::before, .cth-pistas .pz-papel::before, .cth-pistas .pz-ficha::before, .cth-pistas .pz-foto::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 3;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a 0 12%, #c0281c 40%, #6e0f08 100%); box-shadow: 2px 4px 5px rgba(0,0,0,.55);
+}
+.cth-pistas .pz-papel { position: relative; padding: 30px 30px 26px; background: radial-gradient(ellipse at 20% 5%, rgba(255,255,255,.4), transparent 55%), repeating-linear-gradient(0deg, rgba(0,0,0,.02) 0 1px, transparent 1px 3px), #e8dfc0; box-shadow: inset 0 0 50px rgba(130,95,40,.3), 3px 8px 16px rgba(0,0,0,.55); border: 1px solid #a69a74; }
+.cth-pistas .pz-tipo { text-align: center; font-family: "Cinzel", Georgia, serif; letter-spacing: .24em; text-transform: uppercase; font-size: 1.05em; font-weight: 700; border-bottom: 3px double #4a4636; padding-bottom: 6px; margin-bottom: 10px; }
+.cth-pistas .pz-datos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 18px; margin-bottom: 12px; }
+.cth-pistas .pz-campo { border-bottom: 1px solid #4a4636; display: flex; flex-direction: column; min-width: 0; }
+.cth-pistas .pz-campo label { font-size: .64em; text-transform: uppercase; letter-spacing: .14em; color: #6b6548; }
+.cth-pistas .pz-campo span { min-height: 1.3em; overflow-wrap: anywhere; }
+.cth-pistas .pz-titulo { font-family: "Cinzel", Georgia, serif; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; font-size: .85em; margin: 14px 0 4px; border-top: 1px solid #2d2a1e; border-bottom: 2px solid #2d2a1e; padding: 2px 0; }
+.cth-pistas .pz-texto { background: repeating-linear-gradient(transparent 0 1.55em, rgba(70,70,60,.22) 1.55em calc(1.55em + 1px)); line-height: 1.55em; padding: 2px 4px; min-height: 8em; }
+.cth-pistas .pz-texto p { margin: 0 0 1.55em; }
+.cth-pistas .pz-circulo { border: 2px solid #a01d1d; border-radius: 50%; padding: 0 .35em; }
+.cth-pistas .pz-mano { font-family: "Segoe Script","Brush Script MT","Bradley Hand",cursive; font-weight: 400; color: #a01d1d; }
+.cth-pistas .pz-azul { font-family: "Segoe Script","Brush Script MT","Bradley Hand",cursive; font-weight: 400; color: #15305c; }
+.cth-pistas .pz-sello { display: inline-block; border: 3px double #a22a22; color: #a22a22; padding: 2px 12px; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .2em; transform: rotate(-6deg); margin: 8px 0 0; }
+.cth-pistas .pz-etiqueta { position: relative; background: #d9c58b; border: 1px solid #8f7d45; padding: 20px 14px 12px 34px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); box-shadow: 3px 6px 10px rgba(0,0,0,.5); text-align: center; }
+.cth-pistas .pz-etiqueta::before { content: ""; position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #5a3f1e; box-shadow: inset 0 0 0 3px #d9c58b; }
+.cth-pistas .pz-etiqueta small { display: block; font-size: .65em; letter-spacing: .2em; text-transform: uppercase; color: #5a4a22; }
+.cth-pistas .pz-etiqueta b { display: block; font-family: "Cinzel", Georgia, serif; font-size: 1.5em; color: #8b1a1a; letter-spacing: .08em; }
+.cth-pistas .pz-foto { position: relative; align-self: center; width: 84%; aspect-ratio: 4 / 5; background: #d9d1b4; border: 8px solid #f4f1e6; border-bottom-width: 26px; box-shadow: 3px 6px 10px rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; text-align: center; font-size: .7em; letter-spacing: .15em; text-transform: uppercase; color: #7b7458; }
+.cth-pistas .pz-foto img, .cth-pistas .pz-foto .internal-embed { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(.35) contrast(1.05); }
+.cth-pistas .pz-ficha { position: relative; padding: 26px 16px 14px; background: repeating-linear-gradient(transparent 0 1.55em, rgba(60,80,120,.30) 1.55em calc(1.55em + 1px)), #f1ecd6; border-top: 3px solid #a01d1d; box-shadow: 3px 6px 10px rgba(0,0,0,.5); }
+.cth-pistas .pz-ficha h5 { margin: 0 0 4px; font-family: "Cinzel", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; font-size: .72em; color: #4a4636; }
+.cth-pistas .pz-ficha p { margin: 0; line-height: 1.55em; }
+.cth-pistas .pz-casilla { display: grid; grid-template-columns: 1.4em minmax(0,1fr); gap: 6px; line-height: 1.55em; }
+.cth-pistas .pz-casilla i { width: .95em; height: .95em; border: 1.5px solid #2d2a1e; margin-top: .3em; display: inline-block; position: relative; }
+.cth-pistas .pz-casilla i.on::after { content: "X"; position: absolute; inset: -.35em 0 0 .06em; font-style: normal; font-family: "Segoe Script","Brush Script MT",cursive; color: #a01d1d; font-weight: 700; }
+.cth-pistas :is(h2,h3) { font-family: "Cinzel", Georgia, serif; }
+@media (max-width: 760px) {
+  .cth-pistas .pz { grid-template-columns: minmax(0,1fr); }
+  .cth-pistas .pz-hilo { display: none; }
+  .cth-pistas .pz-papel { padding: 28px 16px 20px; }
+  .cth-pistas .pz-datos { grid-template-columns: minmax(0,1fr); }
+}
+
+
+/* ===== Indice de pistas: tablon de corcho con las fichas clavadas ===== */
+:is(.markdown-source-view,.markdown-preview-view).cth-corcho {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,225,170,.14), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.65) 100%),
+    radial-gradient(circle at 12% 18%, rgba(60,30,10,.35) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 63% 71%, rgba(255,220,160,.22) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 38% 44%, rgba(40,20,5,.30) 0 1px, transparent 2px),
+    #8a5b33;
+  background-size: auto, auto, 23px 29px, 31px 19px, 17px 21px, auto;
+}
+.cth-corcho, .cth-corcho * { text-shadow: none !important; }
+.cth-corcho.markdown-preview-view .markdown-preview-sizer { max-width: 940px; background: none; }
+.cth-corcho.markdown-preview-view h1 {
+  display: block; width: fit-content; max-width: 100%; margin: .6em auto 1em; padding: 8px 26px; position: relative;
+  background: #e8dfc0; color: #1a1812; border: 1px solid #a69a74; animation: none; text-align: center;
+  font-family: "Special Elite","Courier New",monospace; letter-spacing: .14em; font-size: 1.5em; box-shadow: 3px 7px 12px rgba(0,0,0,.55);
+}
+.cth-corcho.markdown-preview-view h1::before, .cth-corcho.markdown-preview-view h1::after { content: none; display: none; }
+.cth-corcho.markdown-preview-view h1 { background-image: radial-gradient(circle at 50% 0, #ff8a7a 0 2px, #c0281c 4px, transparent 9px); background-repeat: no-repeat; background-position: 50% -3px; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul, .cth-corcho.markdown-preview-view ul.contains-task-list.dataview { list-style: none; padding: 10px 0 20px; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 34px 26px; position: relative; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul::before { content: ""; position: absolute; left: 6%; right: 6%; top: 40px; border-top: 2px solid #a01d1d; transform: rotate(2deg); filter: drop-shadow(0 2px 1px rgba(0,0,0,.45)); pointer-events: none; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li {
+  position: relative; list-style: none; margin: 0; padding: 26px 16px 16px; min-height: 108px;
+  font-family: "Special Elite","Courier New",monospace; font-weight: 600; color: #1a1812; line-height: 1.4;
+  background: radial-gradient(ellipse at 20% 5%, rgba(255,255,255,.4), transparent 55%), #e8dfc0; border: 1px solid #a69a74;
+  box-shadow: inset 0 0 36px rgba(130,95,40,.28), 3px 7px 12px rgba(0,0,0,.55);
+}
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li:nth-child(3n+2) { background-color: #efe6a8; margin-top: 18px; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li:nth-child(3n) { background-color: #dde0d2; margin-top: 8px; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a 0 12%, #c0281c 40%, #6e0f08 100%); box-shadow: 2px 4px 5px rgba(0,0,0,.55);
+}
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li a { color: #15305c; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .06em; text-decoration: none; display: block; font-size: 1.05em; margin-bottom: 4px; }
+.cth-corcho.markdown-preview-view ul.dataview.list-view-ul > li a:hover { text-decoration: underline; }
+.cth-corcho.markdown-preview-view blockquote { background: repeating-linear-gradient(transparent 0 1.55em, rgba(60,80,120,.28) 1.55em calc(1.55em + 1px)), #f1ecd6; border: 0; border-top: 3px solid #a01d1d; color: #15305c; font-family: "Segoe Script","Brush Script MT",cursive; font-weight: 400; line-height: 1.55em; padding: 10px 18px; max-width: 520px; margin: 1em auto; box-shadow: 3px 6px 10px rgba(0,0,0,.5); }
+.cth-corcho.markdown-preview-view blockquote p { margin: 0; }
+.cth-corcho.markdown-preview-view blockquote em { font-style: normal; }
+.cth-corcho.markdown-preview-view :is(h2,h3) { font-family: "Cinzel", Georgia, serif; color: #f1e5c4; }
+.cth-corcho.markdown-preview-view h2[data-heading^="Verdad oculta" i] { color: #ff9c8d; }
+.cth-corcho.markdown-preview-view p, .cth-corcho.markdown-preview-view li { color: #f1e5c4; }
+@media (max-width: 760px) { .cth-corcho.markdown-preview-view ul.dataview.list-view-ul { grid-template-columns: minmax(0,1fr); } .cth-corcho.markdown-preview-view ul.dataview.list-view-ul::before { display: none; } }
+.cth-corcho.markdown-preview-view blockquote, .cth-corcho.markdown-preview-view blockquote p, .cth-corcho.markdown-preview-view blockquote em { color: #15305c; }
+
+/* --- Corcho: cada entrada de Dataview (lista O tabla) se ve como un papel clavado --- */
+.cth-corcho .block-language-dataview { background: none !important; border: 0 !important; }
+.cth-corcho .block-language-dataview :is(ul, tbody) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 36px 26px; list-style: none !important; padding: 14px 0 22px !important; margin: 0 !important; position: relative; }
+.cth-corcho .block-language-dataview table { display: block !important; border: 0 !important; background: none !important; width: 100%; }
+.cth-corcho .block-language-dataview thead { display: none !important; }
+.cth-corcho .block-language-dataview :is(ul > li, tbody > tr) {
+  display: block !important; position: relative; list-style: none !important; margin: 0; padding: 28px 16px 16px !important; min-height: 112px;
+  font-family: "Special Elite","Courier New",monospace; font-weight: 600; color: #1a1812 !important; line-height: 1.4;
+  background: radial-gradient(ellipse at 20% 5%, rgba(255,255,255,.4), transparent 55%), #e8dfc0 !important;
+  border: 1px solid #a69a74 !important; box-shadow: inset 0 0 36px rgba(130,95,40,.28), 3px 7px 12px rgba(0,0,0,.55);
+}
+.cth-corcho .block-language-dataview :is(ul > li, tbody > tr):nth-child(3n+2) { background-color: #efe6a8 !important; margin-top: 18px; }
+.cth-corcho .block-language-dataview :is(ul > li, tbody > tr):nth-child(3n) { background-color: #dde0d2 !important; margin-top: 8px; }
+.cth-corcho .block-language-dataview :is(ul > li, tbody > tr)::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a 0 12%, #c0281c 40%, #6e0f08 100%); box-shadow: 2px 4px 5px rgba(0,0,0,.55);
+}
+.cth-corcho .block-language-dataview td { display: block !important; border: 0 !important; padding: 0 !important; background: none !important; color: #1a1812 !important; }
+.cth-corcho .block-language-dataview td:not(:first-child) { font-size: .82em; color: #4a4636 !important; }
+.cth-corcho .block-language-dataview a { color: #15305c !important; font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .05em; text-decoration: none; font-size: 1.05em; }
+.cth-corcho .block-language-dataview a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .cth-corcho .block-language-dataview :is(ul, tbody) { grid-template-columns: minmax(0,1fr); } }
+
 /* ==========================================================
    CTHULHU — FONDOS POR CARPETA
    Cada nota toma su fondo de la clase `cssclasses` del frontmatter
